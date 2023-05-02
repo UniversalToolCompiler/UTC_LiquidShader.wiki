@@ -10,4 +10,5 @@ They have nothing in common except for the wave movements shared by Ryan Brucks:
 This is an open-source plugin created with UE5.2 under the MIT license. You can use, modify, and upgrade it as you wish.
 
 I tried to strike the best balance between ease of use (only needing to drag & drop the component and the shader) and customization possibilities.
+
 That said, let's dive in!
