@@ -76,28 +76,28 @@ The angle 'a' in degrees between two vectors can be found using: `a = acos(dot( 
 ***
 
 **Case 1:** Current pixel is empty with a value N = (0,0,0)
-> Do nothing.
+
+`Do nothing.`
 
 **Case 2:** Current pixel has the value N = (-1,0,0), but the next right pixel has a value too.
-> Only draw the current pixel.
+
+`Draw the current pixel.`
 
 **Case 3:** Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
 
-`a = acos(dot((1,0,0), (1,0,0)) / len(((1,0,0)) * len((1,0,0))) * (180 / PI)`
+> a = acos(dot( (1,0,0), (1,0,0) ) / len(1,0,0) * len(1,0,0) ) * (180 / PI)
 
-`a = 0`
+> a = 0
 
-`a < 90`
-> Only draw the current pixel.
+`a < 90: Draw the current pixel.`
 
 **Case 4:** Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
 
-`a =  acos( dot( (1,0,0), (-1,0,0)) / len(((1,0,0)) * len((-1,0,0))) * (180 / PI)`
+> a =  acos(dot( (1,0,0), (-1,0,0) ) / len(1,0,0) * len(-1,0,0) ) * (180 / PI)
  
-`a = 180`
+> a = 180
 
-`a >= 90`
-> We can draw right pixels while current pixel N = (0,0,0).
+`a >= 90: Draw right pixels while current pixel N = (0,0,0).`
 
 ***
 
