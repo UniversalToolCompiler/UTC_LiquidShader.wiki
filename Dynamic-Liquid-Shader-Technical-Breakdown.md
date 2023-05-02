@@ -3,6 +3,7 @@
 ### Presentation
 
 Consider this liquid shader as a research project. The main idea was to learn the new Substrate material workflow and upgrade my C++ runtime and compute shader skills with a specific case. 
+
 This project is a remake of an old one I did 2 years ago: https://www.artstation.com/artwork/zO61md
 
 They have nothing in common except for the wave movements shared by Ryan Brucks: https://twitter.com/ShaderBits/status/1268968994247249923
@@ -27,6 +28,7 @@ So, we need Liquid Adaptation!
 
 We want to determine how much liquid we have at the start, depending on the "Liquid - Offset" parameter. The liquid amount could be measured with a cubic value, and the easiest way I found to compute how many cubes we have in a mesh is voxelization.
 If we know how many voxels can be contained in the mesh at begin play from the object's bottom to the liquid offset position, we only need to ensure that we always have the same voxel amount and set our liquid offset where the last Z voxel layer is. 
+
 Usually, voxels are computed on the GPU side with a compute shader. Sadly, in our case, we need to control the voxelization direction (from the bottom to the top) and not voxelize all the mesh at the same time, which is difficult with a CS where render threads are 'randomly' executed. So I'm using C++.
 The main idea is to have an initial voxelization pass, where we determine how many voxels we need, at begin play, to fill the object until the liquid offset position.
 
@@ -50,9 +52,10 @@ At this point, we are storing some information:
 The triangle shape: When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
 The triangle normal direction: We will use it to draw on the render target.
 With the triangle shape, we can find the intersection position by getting an alpha scale for each target using the following formula:
-Alpha = (LiquidOffset – StartPosition.z) / (TargetPosition.z – StartPosition.z)
-And then we can interpolate from the starting position to the target position using:
-OutPosition = lerp(StartPosition, TargetPosition, Alpha)
+
+`Alpha = (LiquidOffset – StartPosition.z) / (TargetPosition.z – StartPosition.z)`
+
+And then we can interpolate from the starting position to the target position using: `OutPosition = lerp(StartPosition, TargetPosition, Alpha)`
 
 The last step is to draw these positions, transformed from world space to texture space, on the render target with the triangle normal direction and to draw a line between these positions.
 
@@ -60,23 +63,43 @@ The last step is to draw these positions, transformed from world space to textur
 
 Classic Flood Fill algorithms on the CPU side use stacking or recursion, which are not easy to handle on compute shaders. However, there is a common rendering technique to fill triangles: rasterization.
 As with classical rasterization, in the last part we drew vertex positions and lines between them, but with normal direction (normal rasterization?).
+
 These normal directions will be useful to determine the drawing direction, which I'll show you with the four main cases.
-Important information: We have two textures: a Reference Texture with information from the cross-section compute shader and a clean render target, the Output Texture, where we will draw next cases. The current ThreadId has a normal vector value of Nid = (1,0,0). The angle 'a' in degrees between two vectors can be found using:
-a = acos( dot( V1, V2 ) / len( V1 ) * len( V2 ) ) * (180 / PI)
+Important information: 
 
-Case 1: Current pixel is empty with a value N = (0,0,0): do nothing.
+We have two textures: a Reference Texture with information from the cross-section compute shader and a clean render target, the Output Texture, where we will draw next cases. 
 
-Case 2: Current pixel has the value N = (-1,0,0), but the next right pixel has a value too: Only draw the current pixel.
+The current ThreadId has a normal vector value of _Nid_ = (1,0,0). 
 
-Case 3: Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle ‘a’ between Nid and N
-a =  acos( dot( (1,0,0), (1,0,0 ) ) / len( ( (1,0,0) ) * len( (1,0,0 )  ) ) * (180 / PI) 
-a = 0
-a < 90: Only draw the current pixel.
+The angle 'a' in degrees between two vectors can be found using: `a = acos(dot( V1, V2 ) / len( V1 ) * len( V2 ) ) * (180 / PI)`
 
-Case 4: Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle ‘a’ between Nid and N
-a =  acos( dot( (1,0,0), (-1,0,0 ) ) / len( ( (1,0,0) ) * len( (-1,0,0 )  ) ) * (180 / PI) 
-a = 180
-a >= 90: We can draw right pixels while current pixel N = (0,0,0)
+***
+
+**Case 1:** Current pixel is empty with a value N = (0,0,0)
+> Do nothing.
+
+**Case 2:** Current pixel has the value N = (-1,0,0), but the next right pixel has a value too.
+> Only draw the current pixel.
+
+**Case 3:** Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
+
+`a = acos(dot((1,0,0), (1,0,0)) / len(((1,0,0)) * len((1,0,0))) * (180 / PI)`
+
+`a = 0`
+
+`a < 90`
+> Only draw the current pixel.
+
+**Case 4:** Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
+
+`a =  acos( dot( (1,0,0), (-1,0,0)) / len(((1,0,0)) * len((-1,0,0))) * (180 / PI)`
+ 
+`a = 180`
+
+`a >= 90`
+> We can draw right pixels while current pixel N = (0,0,0).
+
+***
 
 ### Clean up pass
 
@@ -85,6 +108,7 @@ Sometimes, if the render target resolution is not high enough compared to the me
 ### SDF Cap
 
 For the Signed Distance Field part of the cap, I just translated this tutorial to C++.
+
 https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
 
 
