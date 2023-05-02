@@ -1,6 +1,6 @@
 # Intro:
 
-## Presentation:
+### Presentation:
 
 Consider this liquid shader as a research project. The main idea was to learn the new Substrate material workflow and upgrade my C++ runtime and compute shader skills with a specific case. 
 This project is a remake of an old one I did 2 years ago: https://www.artstation.com/artwork/zO61md
