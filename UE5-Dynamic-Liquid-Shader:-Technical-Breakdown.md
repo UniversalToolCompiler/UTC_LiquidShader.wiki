@@ -114,7 +114,11 @@ https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-en
 
 # Waves and Movement Strength
 
-To find the movement strength, we only need to get the difference between the current and the last tick object position and/or rotation. Then, we decrease the strength with an Interp from the current value to 0. We only take the highest value between position and rotation movement strength, send it to the MM_RTWaves material, and draw this material to a render target to get a wave mask (The wave mask result is rendered in the material function MF_WavesMask). 
+To find the movement strength, we only need to get the difference between the current and the last tick object position and/or rotation. 
+
+Then, we decrease the strength with an Interp from the current value to 0. We only take the highest value between position and rotation movement strength, send it to the MM_RTWaves material, 
+
+and draw this material to a render target to get a wave mask (The wave mask result is rendered in the material function MF_WavesMask). 
 
 # Main Shader
 
