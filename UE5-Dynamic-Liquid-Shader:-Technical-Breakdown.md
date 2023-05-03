@@ -26,7 +26,9 @@ The "Liquid - Offset" parameter will be our main parameter. It determines where 
 
 At this point, we are facing our first issue:
 
-![](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0e79fa43d04fccf672ff4299a73d34bf7405ad79/OutContent/Gifs/MaskNoAdaptation.gif)
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0e79fa43d04fccf672ff4299a73d34bf7405ad79/OutContent/Gifs/MaskNoAdaptation.gif">
+</p>
 
 If you rotate a non-centered pivot point object or a non-uniform mesh, the liquid amount isn't constant and keeps the same world position.
 So, we need Liquid Adaptation! 
@@ -60,35 +62,57 @@ Now let's create the liquid cap (or free surface) to fill the liquid top surface
 For these, we will use Compute Shaders and Render Targets. The goal is to get rid of procedural mesh.
 I'm using a simple cube for this part to easily illustrate the concept.
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d65992a938defe6dded997a81e178e/OutContent/Screenshots/Cube.png" width="512" height="512">
+</p>
+
 ### Cross-Section
 
 The first thing to do is to detect which triangles are sliced by the liquid offset.
 In our cross-section compute shader, we loop through the index buffer and look for the triangles associated with it. If the liquid position is between two Z vertex positions of a triangle, we can go further.
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d65992a938defe6dded997a81e178e/OutContent/Gifs/TrisSelection.gif">
+</p>
+
 At this point, we are storing some information:
-The triangle shape: When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
-The triangle normal direction: We will use it to draw on the render target.
+
+**The triangle shape:** When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
+
+**The triangle normal direction:** We will use it to draw on the render target.
 With the triangle shape, we can find the intersection position by getting an alpha scale for each target using the following formula:
 
 `Alpha = (LiquidOffset – StartPosition.z) / (TargetPosition.z – StartPosition.z)`
 
 And then we can interpolate from the starting position to the target position using: `OutPosition = lerp(StartPosition, TargetPosition, Alpha)`
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d65992a938defe6dded997a81e178e/OutContent/Gifs/CrossSectionTris.gif">
+</p>
+
 The last step is to draw these positions, transformed from world space to texture space, on the render target with the triangle normal direction and to draw a line between these positions.
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0787dd9540224b4f2d15ae76b01b6921e4fe3690/OutContent/Gifs/CrossSectionForm.gif">
+</p>
 
 ### Filling the form
 
 Classic Flood Fill algorithms on the CPU side use stacking or recursion, which are not easy to handle on compute shaders. However, there is a common rendering technique to fill triangles: rasterization.
 As with classical rasterization, in the last part we drew vertex positions and lines between them, but with normal direction (normal rasterization?).
 
-These normal directions will be useful to determine the drawing direction, which I'll show you with the four main cases.
-Important information: 
+These normal directions will be useful to determine the drawing direction, which I'll show you with next four main cases.
+Before, some important information: 
 
-We have two textures: a Reference Texture with information from the cross-section compute shader and a clean render target, the Output Texture, where we will draw next cases. 
+* We have two textures: a Reference Texture with information from the cross-section compute shader and a clean render target, the Output Texture, where we will draw next cases. 
 
-The current ThreadId has a normal vector value of _Nid_ = (1,0,0). 
+* The current ThreadId has a normal vector value of _Nid_ = (1,0,0). 
 
-The angle 'a' in degrees between two vectors can be found using: `a = acos(dot( V1, V2 ) / len( V1 ) * len( V2 ) ) * (180 / PI)`
+* The angle θ in degrees between two vectors can be found using: `θ = acos(dot( V1, V2 ) / len( V1 ) * len( V2 ) ) * (180 / PI)`
 
 ***
 
@@ -100,21 +124,21 @@ The angle 'a' in degrees between two vectors can be found using: `a = acos(dot( 
 
 `Draw the current pixel.`
 
-**Case 3:** Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
+**Case 3:** Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle θ between _Nid_ and N
 
-> a = acos(dot( (1,0,0), (1,0,0) ) / len(1,0,0) * len(1,0,0) ) * (180 / PI)
+> θ = acos(dot( (1,0,0), (1,0,0) ) / len(1,0,0) * len(1,0,0) ) * (180 / PI)
 
-> a = 0
+> θ = 0
 
-`a < 90: Draw the current pixel.`
+`θ < 90: Draw the current pixel.`
 
-**Case 4:** Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle ‘a’ between _Nid_ and N
+**Case 4:** Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle θ between _Nid_ and N
 
-> a =  acos(dot( (1,0,0), (-1,0,0) ) / len(1,0,0) * len(-1,0,0) ) * (180 / PI)
+> θ =  acos(dot( (1,0,0), (-1,0,0) ) / len(1,0,0) * len(-1,0,0) ) * (180 / PI)
  
-> a = 180
+> θ = 180
 
-`a >= 90: Draw right pixels while current pixel N = (0,0,0).`
+`θ >= 90: Draw right pixels while current pixel N = (0,0,0).`
 
 ***
 
