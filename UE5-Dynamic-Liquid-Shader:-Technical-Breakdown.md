@@ -62,11 +62,6 @@ Now let's create the liquid cap (or free surface) to fill the liquid top surface
 For these, we will use Compute Shaders and Render Targets. The goal is to get rid of procedural mesh.
 I'm using a simple cube for this part to easily illustrate the concept.
 
-<p align="center">
-<img
-src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d65992a938defe6dded997a81e178e/OutContent/Screenshots/Cube.png" width="512" height="512">
-</p>
-
 ### Cross-Section
 
 The first thing to do is to detect which triangles are sliced by the liquid offset.
@@ -120,9 +115,19 @@ Before, some important information:
 
 `Do nothing.`
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395bd77cd94145ee69cfa4fc047c0447/OutContent/Gifs/FillCase1.gif">
+</p>
+
 **Case 2:** Current pixel has the value N = (-1,0,0), but the next right pixel has a value too.
 
 `Draw the current pixel.`
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395bd77cd94145ee69cfa4fc047c0447/OutContent/Gifs/FillCase2.gif">
+</p>
 
 **Case 3:** Current pixel has value N = (1,0,0), next right pixel is empty, we can compute the angle θ between _Nid_ and N
 
@@ -132,6 +137,11 @@ Before, some important information:
 
 `θ < 90: Draw the current pixel.`
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395bd77cd94145ee69cfa4fc047c0447/OutContent/Gifs/FillCase3.gif">
+</p>
+
 **Case 4:** Current pixel has value N = (-1, 0,0), next right pixel is empty, we can compute the angle θ between _Nid_ and N
 
 > θ =  acos(dot( (1,0,0), (-1,0,0) ) / len(1,0,0) * len(-1,0,0) ) * (180 / PI)
@@ -139,6 +149,11 @@ Before, some important information:
 > θ = 180
 
 `θ >= 90: Draw right pixels while current pixel N = (0,0,0).`
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395bd77cd94145ee69cfa4fc047c0447/OutContent/Gifs/FillCase4.gif">
+</p>
 
 ***
 
