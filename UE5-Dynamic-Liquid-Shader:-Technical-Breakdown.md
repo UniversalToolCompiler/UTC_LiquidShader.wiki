@@ -96,7 +96,7 @@ The last step is to draw these positions, transformed from world space to textur
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0787dd9540224b4f2d15ae76b01b6921e4fe3690/OutContent/Gifs/CrossSectionForm.gif">
 </p>
 
-### Filling the form
+### Filling the Form
 
 Classic Flood Fill algorithms on the CPU side use stacking or recursion, which are not easy to handle on compute shaders. However, there is a common rendering technique to fill triangles: rasterization.
 As with classical rasterization, in the last part we drew vertex positions and lines between them, but with normal direction (normal rasterization?).
@@ -158,7 +158,7 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395b
 
 ***
 
-### Clean up pass
+### Clean up Pass
 
 Sometimes, if the render target resolution is not high enough compared to the mesh complexity, imprecise values can be drawn during the cross-section process. This can result in weird lines being drawn outside of the form or black lines not being filled in the form. This cleanup pass detects these errors and fills them with the correct values.
 
@@ -168,7 +168,7 @@ For the Signed Distance Field part of the cap, I just translated this tutorial t
 
 https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
 
-### Cap final result
+### Cap Final Result
 
 <p align="center">
 <img
@@ -227,7 +227,7 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd7
 <i>../UTC_LiquidShader/Content/Library/MM/MM_LiquidShader</i>
 </p>
 
-## liquid Shader 
+## Liquid Shader 
 
 ### Cap
 The UVs of the cap mask and its SDF always face the Z-up direction. I'm using a projection on the object surface and the Substrate vertical layer to create the illusion that the surface is in the mesh. The cap faces the Z-up world space direction for its normal.
@@ -286,7 +286,7 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca
 <i>../UTC_LiquidShader/Content/Library/MF/MF_LiquidMask</i>
 </p>
 
-### Liquid refraction
+### Liquid Refraction
 Apart from the cap, where I'm using the SDF to create a little refraction variation from its center to side to support the vat effect, the water refraction has an IOR of 0.66.
 
 ## Bubbles Shader
