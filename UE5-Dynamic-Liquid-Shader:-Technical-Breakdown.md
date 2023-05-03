@@ -216,17 +216,52 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd7
 ### Cap
 The UVs of the cap mask and its SDF always face the Z-up direction. I'm using a projection on the object surface and the Substrate vertical layer to create the illusion that the surface is in the mesh. The cap faces the Z-up world space direction for its normal.
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/Cap&SDF%20Material.PNG">
+</p>
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/CapUVs.PNG">
+</p>
+
 ### Surface Deformation
 I’m reusing the glass fresnel technic to add an offset on liquid edges. 
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/SurfaceDeformation.PNG">
+</p>
 
 ### Front Side Cap (FSC)
 This creates the 'line' between the cap and the water side. At the same time, I'm subtracting the liquid offset by the FSC size to create a 'vat.' Its normal goes from the top with the object tangent normal to the down with a -Z world space.
 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/FSC.PNG">
+</p>
+
 ### Back Side Cap (BSC)
 I'm using the cap mask at the liquid offset position and at the FSC position, and then subtracting them to create a back thickness effect. Its normal goes from the top with height to normal node to the down with a Z-up world space.
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/BSC.PNG">
+</p>
 
 ### Liquid refraction
 Apart from the cap, where I'm using the SDF to create a little refraction variation from its center to side to support the vat effect, the water refraction has an IOR of 0.66.
 
 ## Bubbles Shader
 There are 3 different bubble sizes, speeds, and amounts for the side and the cap. The side bubbles always face the camera, and their amount is driven by the movement strength. I'm using a technique I found to randomize tiling, which is useful for hiding bubbles and modulating the maximum amount. I'm adding an X movement with a sine wave to modulate the speed and to achieve a turbulence effect. For cap bubbles, I'm reusing the cap UVs to fit them on the top.
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/SideBubbles.PNG">
+</p>
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/MF_SideBubbles.PNG">
+</p>
