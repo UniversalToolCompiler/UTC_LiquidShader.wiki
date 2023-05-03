@@ -186,11 +186,19 @@ Then, we decrease the strength with an Interp from the current value to 0. We on
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/MM_RTWaves.PNG">
 </p>
 
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MM/Tools/MM_RTWaves</i>
+</p>
+
 and draw this material to a render target to get a wave mask (The wave mask result is rendered in the material function MF_WavesMask).
 
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/MF_WavesMask.PNG">
+</p>
+
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_WavesMask</i>
 </p>
 
 # Main Shader
@@ -206,9 +214,17 @@ This is a classic glass material: I just added roughness details with a dirt mas
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/GlassShader.PNG">
 </p>
 
+<p align="right">
+<i> ../UTC_LiquidShader/Content/Library/MM/MM_LiquidShader </i>
+</p>
+
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/GlassShaderRefraction.PNG">
+</p>
+
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MM/MM_LiquidShader</i>
 </p>
 
 ## liquid Shader 
@@ -221,9 +237,17 @@ The UVs of the cap mask and its SDF always face the Z-up direction. I'm using a 
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/Cap&SDF%20Material.PNG">
 </p>
 
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_LiquidMask</i>
+</p>
+
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/CapUVs.PNG">
+</p>
+
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_CapUVs</i>
 </p>
 
 ### Surface Deformation
@@ -234,6 +258,10 @@ I’m reusing the glass fresnel technic to add an offset on liquid edges.
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/SurfaceDeformation.PNG">
 </p>
 
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_LiquidMask</i>
+</p>
+
 ### Front Side Cap (FSC)
 This creates the 'line' between the cap and the water side. At the same time, I'm subtracting the liquid offset by the FSC size to create a 'vat.' Its normal goes from the top with the object tangent normal to the down with a -Z world space.
 
@@ -242,12 +270,20 @@ This creates the 'line' between the cap and the water side. At the same time, I'
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/FSC.PNG">
 </p>
 
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_LiquidMask</i>
+</p>
+
 ### Back Side Cap (BSC)
 I'm using the cap mask at the liquid offset position and at the FSC position, and then subtracting them to create a back thickness effect. Its normal goes from the top with height to normal node to the down with a Z-up world space.
 
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/BSC.PNG">
+</p>
+
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_LiquidMask</i>
 </p>
 
 ### Liquid refraction
@@ -261,7 +297,15 @@ There are 3 different bubble sizes, speeds, and amounts for the side and the cap
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/SideBubbles.PNG">
 </p>
 
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MM/MM_LiquidShader</i>
+</p>
+
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca738925b4d1468813fb6507ddd799/OutContent/Screenshots/MF_SideBubbles.PNG">
+</p>
+
+<p align="right">
+<i>../UTC_LiquidShader/Content/Library/MF/MF_SideBubbles</i>
 </p>
