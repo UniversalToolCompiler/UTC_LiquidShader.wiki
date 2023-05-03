@@ -14,13 +14,21 @@ I tried to strike the best balance between ease of use (only needing to drag & d
 
 That said, let's dive in!
 
+***
+
 ### Starting point
 
 The liquid shader is based on a simple Z-position mask like this: 
 
-The "Liquid - Offset" parameter will be our main parameter. It determines where the liquid is, and therefore, the quantity of liquid we have.
-At this point, we are facing our first issue: If you rotate a non-centered pivot point object or a non-uniform mesh, the liquid amount isn't constant and keeps the same world position.
+![](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c66732cf9d4bda714dcdec5c2f22fb434fb59876/OutContent/Screenshots/BaseLiquidOffset.PNG)
 
+The "Liquid - Offset" parameter will be our main parameter. It determines where the liquid is, and therefore, the quantity of liquid we have.
+
+At this point, we are facing our first issue:
+
+![](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0e79fa43d04fccf672ff4299a73d34bf7405ad79/OutContent/Gifs/MaskNoAdaptation.gif)
+
+If you rotate a non-centered pivot point object or a non-uniform mesh, the liquid amount isn't constant and keeps the same world position.
 So, we need Liquid Adaptation! 
 
 
@@ -30,12 +38,21 @@ We want to determine how much liquid we have at the start, depending on the "Liq
 If we know how many voxels can be contained in the mesh at begin play from the object's bottom to the liquid offset position, we only need to ensure that we always have the same voxel amount and set our liquid offset where the last Z voxel layer is. 
 
 Usually, voxels are computed on the GPU side with a compute shader. Sadly, in our case, we need to control the voxelization direction (from the bottom to the top) and not voxelize all the mesh at the same time, which is difficult with a CS where render threads are 'randomly' executed. So I'm using C++.
-The main idea is to have an initial voxelization pass, where we determine how many voxels we need, at begin play, to fill the object until the liquid offset position.
 
-Now that we have this voxel amount, all we need to do is executing the voxelization function while the current voxel amount is smaller than the initial voxel amount.
+The main idea is to have an initial voxelization pass, where we determine how many voxels we need, at begin play, to fill the object until the liquid offset position. We voxelize our mesh until the Z voxel layer is greater than the liquid offset position.
 
-The last thing is to interpolate the last tick liquid offset to the new one and update the "Liquid - Offset" parameter.
+Now that we have this voxel amount, all we need to do is executing the voxelization function until the current voxel amount is equal to the initial voxel amount.
 
+Then, we interpolate the last tick liquid offset to the new one and update the "Liquid - Offset" parameter.
+
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0e79fa43d04fccf672ff4299a73d34bf7405ad79/OutContent/Gifs/VoxelAdaptation.gif">
+</p>
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4ff8fe6fb0bd9ace504f0085591b41c2d3b5b210/OutContent/Gifs/AdaptationComparaison.gif">
+</p>
 
 # Cap Compute Shader
 
