@@ -74,9 +74,10 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d6
 
 At this point, we are storing some information:
 
-**The triangle shape:** When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
+* **The triangle shape:** When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
 
-**The triangle normal direction:** We will use it to draw on the render target.
+* **The triangle normal direction:** We will use it to draw on the render target.
+
 With the triangle shape, we can find the intersection position by getting an alpha scale for each target using the following formula:
 
 `Alpha = (LiquidOffset – StartPosition.z) / (TargetPosition.z – StartPosition.z)`
@@ -167,6 +168,12 @@ For the Signed Distance Field part of the cap, I just translated this tutorial t
 
 https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
 
+### Cap final result
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/e1f5bed61bd36c126843068bf34ecda8fc0d4f09/OutContent/Gifs/CapRender.gif">
+</p>
 
 # Waves and Movement Strength
 
@@ -174,7 +181,17 @@ To find the movement strength, we only need to get the difference between the cu
 
 Then, we decrease the strength with an Interp from the current value to 0. We only take the highest value between position and rotation movement strength, send it to the MM_RTWaves material, 
 
-and draw this material to a render target to get a wave mask (The wave mask result is rendered in the material function MF_WavesMask). 
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/MM_RTWaves.PNG">
+</p>
+
+and draw this material to a render target to get a wave mask (The wave mask result is rendered in the material function MF_WavesMask).
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/MF_WavesMask.PNG">
+</p>
 
 # Main Shader
 
@@ -183,6 +200,16 @@ Now that we have generated all the masks we need in C++, let's dive into the mat
 ## Glass Shader
 
 This is a classic glass material: I just added roughness details with a dirt mask and a Fresnel to the refraction to add a higher IOR on the glass sides.
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/GlassShader.PNG">
+</p>
+
+<p align="center">
+<img
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c0e454920bd718974f1875d2b1d95cf97b9a657e/OutContent/Screenshots/GlassShaderRefraction.PNG">
+</p>
 
 ## liquid Shader 
 
