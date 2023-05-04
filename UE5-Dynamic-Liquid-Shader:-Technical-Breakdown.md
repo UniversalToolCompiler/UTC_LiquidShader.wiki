@@ -162,11 +162,11 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395b
 
 Sometimes, if the render target resolution is not high enough compared to the mesh complexity, imprecise values can be drawn during the cross-section process. This can result in weird lines being drawn outside of the form or black lines not being filled in the form. This cleanup pass detects these errors and fills them with the correct values.
 
-### Cap Final Result
+### Cap Mask Result
 
 <p align="center">
 <img
-src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/e1f5bed61bd36c126843068bf34ecda8fc0d4f09/OutContent/Gifs/CapRender.gif">
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/e1f5bed61bd36c126843068bf34ecda8fc0d4f09/OutContent/Gifs/CapRender.gif" width="646" height="643">
 </p>
 
 ### SDF Cap
