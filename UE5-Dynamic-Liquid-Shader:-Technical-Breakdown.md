@@ -250,7 +250,7 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/3e2c266170ca
 <i>../UTC_LiquidShader/Content/Library/MF/MF_CapUVs</i>
 </p>
 
-### Surface Deformation
+### Cap Deformation
 I’m reusing the glass fresnel technic to add an offset on liquid edges. 
 
 <p align="center">
