@@ -18,35 +18,51 @@ In Unreal:
 
 ## For a Static Mesh Actor
 
-Select the Static Mesh Actor you want to add the liquid shader to. In the detail panel at the root, add the Liquid Shader Component:
+Select the Static Mesh Actor you want to add the liquid shader to. In the detail panel at the root, add the `Liquid Shader Component`:
 
-**Gif add comp**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/AddCompToSMA.gif">
+</p>
 
 ## For a Static Mesh Component in a BP
 
 You can find a BP already set up in `../Plugins/UTC_LiquidShader/Content/BP/BP_LiquidActor`
 
-Otherwise, create your BP as usual. Add your Static Mesh and the Liquid Shader Component to the BP. 
+Otherwise, create your BP as usual. Add your `Static Mesh` and the `Liquid Shader Component` to the BP. 
 
-**Gif add comp**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/AddCompToSMC.gif">
+</p>
 
 Go to the `Class Settings` panel on the BP top bar. In the `Implemented Interfaces` section of the right detail panel under the `Interfaces` section, add the UTC `LSInterface`.
 
-**Gif add Interface1**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/LSInterface1.gif">
+</p>
 
 In the left panel `My Blueprint`, under the `INTERFACES -> Liquid Shader` category, right-click on the `Request Static Mesh Component` interface and select `Implement Event`.
 
-**Gif add Interface2**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/LSInterface2.gif">
+</p>
 
 Drag and drop the Liquid Shader Component onto the graph and search for `Set LS Static Mesh Component` with the component selected.
  
-**Gif add Interface3**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/LSInterface3.gif">
+</p>
 
 Connect the `Request Static Mesh Component Event` execution pin to the `Set LS Static Mesh Component` node and connect your `Static Mesh Component` to the `LS Static Mesh Component` pin.
 
-**Gif add Interface4**
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/LSInterface4.gif">
+</p>
 
 # Actor Component Parameters 
+
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Screenshots/ComponentParameters.PNG">
+</p>
 
 ## Global
 
@@ -75,6 +91,10 @@ Connect the `Request Static Mesh Component Event` execution pin to the `Set LS S
 # Shader Parameters
 
 These are the names of the different parts of the shader mask:
+
+<p align="center">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Screenshots/MaskHighlight.png"  width="860" height="860">
+</p>
 
 ## Glass Shader
 
