@@ -162,18 +162,18 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395b
 
 Sometimes, if the render target resolution is not high enough compared to the mesh complexity, imprecise values can be drawn during the cross-section process. This can result in weird lines being drawn outside of the form or black lines not being filled in the form. This cleanup pass detects these errors and fills them with the correct values.
 
-### SDF Cap
-
-For the Signed Distance Field part of the cap, I just translated this tutorial to C++.
-
-https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
-
 ### Cap Final Result
 
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/e1f5bed61bd36c126843068bf34ecda8fc0d4f09/OutContent/Gifs/CapRender.gif">
 </p>
+
+### SDF Cap
+
+For the Signed Distance Field part of the cap, I just translated this tutorial to C++.
+
+https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
 
 # Waves and Movement Strength
 
