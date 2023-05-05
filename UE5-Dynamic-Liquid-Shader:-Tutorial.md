@@ -34,7 +34,7 @@ Otherwise, create your BP as usual. Add your `Static Mesh` and the `Liquid Shade
 <img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/AddCompToSMC.gif">
 </p>
 
-Go to the `Class Settings` panel on the BP top bar. In the `Implemented Interfaces` section of the right detail panel under the `Interfaces` section, add the UTC `LSInterface`.
+Go to the `Class Settings` panel on the BP top bar. In the `Implemented Interfaces` section of the right detail panel under the `Interfaces` section, add the `UTC LSInterface`.
 
 <p align="center">
 <img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4b43f8270948d2bd8ed6d8017965a1adf11cd4f2/OutContent/Gifs/LSInterface1.gif">
