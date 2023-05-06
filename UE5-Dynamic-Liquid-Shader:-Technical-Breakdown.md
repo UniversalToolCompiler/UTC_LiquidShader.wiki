@@ -48,12 +48,12 @@ Now that we have this voxel amount, all we need to do is executing the voxelizat
 Then, we interpolate the last tick liquid offset to the new one and update the "Liquid - Offset" parameter.
 
 <p align="center">
-<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1dade5c5c68a6c7fbdbc1c47c0ee4297af3b16b1/OutContent/Gifs/AdaptationComparaison.gif">
+<img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1dade5c5c68a6c7fbdbc1c47c0ee4297af3b16b1/OutContent/Gifs/VoxelAdaptation.gif">
 </p>
 
 <p align="center">
 <img
-src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/4ff8fe6fb0bd9ace504f0085591b41c2d3b5b210/OutContent/Gifs/AdaptationComparaison.gif">
+src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1dade5c5c68a6c7fbdbc1c47c0ee4297af3b16b1/OutContent/Gifs/AdaptationComparaison.gif">
 </p>
 
 # Cap Compute Shader
