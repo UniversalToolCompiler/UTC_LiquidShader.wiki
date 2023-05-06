@@ -117,7 +117,7 @@ All parameters set under the "Value Set by Component" category cannot be modifie
 
 # Limitations & Troubleshooting
 
-**Limitations: **
+**Limitations:**
 
 * Max Render Targets size: 2048 x 2048px
 * Max object material slots: 16
