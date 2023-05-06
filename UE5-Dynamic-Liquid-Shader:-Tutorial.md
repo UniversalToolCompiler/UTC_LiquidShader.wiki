@@ -124,4 +124,4 @@ All parameters set under the "Value Set by Component" category cannot be modifie
 
 **Troubleshooting:**
 
-_hesitate to give me feedback !_
+_Don't hesitate to give me feedback !_
