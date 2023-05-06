@@ -114,3 +114,14 @@ For clarity, I will not cover all the liquid parameters, but I will highlight th
 * **Debug Bubbles:** Under the _Bubbles_ category, the bubbles' positions require runtime parameters. If you want to see an approximate representation of how they will render, set this Boolean to "true" (Don't forget to disable it before playing). 
 
 All parameters set under the "Value Set by Component" category cannot be modified.
+
+# Limitations & Troubleshooting
+
+**Limitations: **
+
+* Max Render Targets size: 2048 x 2048px
+* Max object material slots: 16
+
+**Troubleshooting:**
+
+_hesitate to give me feedback ! _
