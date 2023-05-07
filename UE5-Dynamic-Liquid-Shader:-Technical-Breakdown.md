@@ -41,11 +41,11 @@ If we know how many voxels can be contained in the mesh at begin play from the o
 
 Usually, voxels are computed on the GPU side with a compute shader. Sadly, in our case, we need to control the voxelization direction (from the bottom to the top) and not voxelize all the mesh at the same time, which is difficult with a CS where render threads are 'randomly' executed. So I'm using C++.
 
-The main idea is to have an initial voxelization pass, where we determine how many voxels we need, at begin play, to fill the object until the liquid offset position. We voxelize our mesh until the Z voxel layer is greater than the liquid offset position.
+The main idea is to have an initial voxelization pass, where we determine how many voxels we need, at begin play, to fill the object until the liquid offset position. We voxelize our mesh until the Z voxel layer is greater than the liquid offset position. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L470)
 
 Now that we have this voxel amount, all we need to do is executing the voxelization function until the current voxel amount is equal to the initial voxel amount.
 
-Then, we interpolate the last tick liquid offset to the new one and update the "Liquid - Offset" parameter.
+Then, we interpolate the last tick liquid offset to the new one and update the "Liquid - Offset" parameter. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L581)
 
 <p align="center">
 <img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1dade5c5c68a6c7fbdbc1c47c0ee4297af3b16b1/OutContent/Gifs/VoxelAdaptation.gif">
@@ -65,7 +65,7 @@ I'm using a simple cube for this part to easily illustrate the concept.
 ### Cross-Section
 
 The first thing to do is to detect which triangles are sliced by the liquid offset.
-In our cross-section compute shader, we loop through the index buffer and look for the triangles associated with it. If the liquid position is between two Z vertex positions of a triangle, we can go further.
+In our cross-section compute shader, we loop through the index buffer and look for the triangles associated with it. If the liquid position is between two Z vertex positions of a triangle, we can go further. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Shaders/Private/LiquidShaderCapCS.usf#L54)
 
 <p align="center">
 <img
@@ -74,22 +74,22 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d6
 
 At this point, we are storing some information:
 
-* **The triangle shape:** When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points.
+* **The triangle shape:** When you slice a triangle with a straight line, you have two possibilities: one vertex is above the line and two are below, or two are above and one is below. So, we keep the lone vertex as the starting point and the other two as target points. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Shaders/Private/LiquidShaderCapCS.usf#L36)
 
-* **The triangle normal direction:** We will use it to draw on the render target.
+* **The triangle normal direction:** We will use it to draw on the render target. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Shaders/Private/LiquidShaderCapCS.usf#L142)
 
 With the triangle shape, we can find the intersection position by getting an alpha scale for each target using the following formula:
 
 `Alpha = (LiquidOffset – StartPosition.z) / (TargetPosition.z – StartPosition.z)`
 
-And then we can interpolate from the starting position to the target position using: `OutPosition = lerp(StartPosition, TargetPosition, Alpha)`
+And then we can interpolate from the starting position to the target position using: `OutPosition = lerp(StartPosition, TargetPosition, Alpha)` [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Shaders/Private/LiquidShaderCapCS.usf#L24)
 
 <p align="center">
 <img
 src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/5813e29b10d65992a938defe6dded997a81e178e/OutContent/Gifs/CrossSectionTris.gif">
 </p>
 
-The last step is to draw these positions, transformed from world space to texture space, on the render target with the triangle normal direction and to draw a line between these positions.
+The last step is to draw these positions, transformed from world space to texture space, on the render target with the triangle normal direction and to draw a line between these positions. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Shaders/Private/LiquidShaderCapCS.usf#L99)
 
 <p align="center">
 <img
@@ -110,6 +110,7 @@ Before, some important information:
 
 * The angle θ in degrees between two vectors can be found using: `θ = acos(dot( V1, V2 ) / len( V1 ) * len( V2 ) ) * (180 / PI)`
 
+[See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1.0-UE5.2/Shaders/Private/LiquidShaderFillCS.usf)
 ***
 
 **Case 1:** Current pixel is empty with a value N = (0,0,0)
@@ -160,7 +161,7 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/c1fba65b395b
 
 ### Clean up Pass
 
-Sometimes, if the render target resolution is not high enough compared to the mesh complexity, imprecise values can be drawn during the cross-section process. This can result in weird lines being drawn outside of the form or black lines not being filled in the form. This cleanup pass detects these errors and fills them with the correct values.
+Sometimes, if the render target resolution is not high enough compared to the mesh complexity, imprecise values can be drawn during the cross-section process. This can result in weird lines being drawn outside of the form or black lines not being filled in the form. This cleanup pass detects these errors and fills them with the correct values. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/1.0-UE5.2/Shaders/Private/LiquidShaderCleanUpCS.usf)
 
 ### Cap Mask Result
 
@@ -171,15 +172,15 @@ src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/e1f5bed61bd3
 
 ### SDF Cap
 
-For the Signed Distance Field part of the cap, I just translated this tutorial to C++.
+For the Signed Distance Field part of the cap, I just translated this tutorial to C++. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L684)
 
 https://www.froyok.fr/blog/2018-11-realtime-distance-field-textures-in-unreal-engine-4/
 
 # Waves and Movement Strength
 
-To find the movement strength, we only need to get the difference between the current and the last tick object position and/or rotation. 
+To find the movement strength, we only need to get the difference between the current and the last tick object position and/or rotation. [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L383)
 
-Then, we decrease the strength with an Interp from the current value to 0. We only take the highest value between position and rotation movement strength, send it to the MM_RTWaves material, 
+Then, we decrease the strength with an Interp from the current value to 0 [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L404). We only take the highest value between position and rotation movement strength, send it to the MM_RTWaves material, [See code](https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/414b436e9f5196aac2a9819323d24087b4cd1af7/Source/UTC_LiquidShader/Private/LiquidShaderComponent.cpp#L424) 
 
 <p align="center">
 <img
