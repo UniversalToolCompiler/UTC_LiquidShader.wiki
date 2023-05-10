@@ -30,7 +30,7 @@ At this point, we are facing our first issue:
 <img src="https://github.com/UniversalToolCompiler/UTC_LiquidShader/blob/0e79fa43d04fccf672ff4299a73d34bf7405ad79/OutContent/Gifs/MaskNoAdaptation.gif">
 </p>
 
-If you rotate a non-centered pivot point object or a non-uniform mesh, the liquid amount isn't constant and keeps the same world position.
+If you rotate a non-centered pivot point object or a non-uniform mesh, the liquid amount is constant and keeps the same world position.
 So, we need Liquid Adaptation! 
 
 
