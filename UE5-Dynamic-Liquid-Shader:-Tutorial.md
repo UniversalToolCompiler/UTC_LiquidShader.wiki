@@ -6,13 +6,10 @@ Before using the liquid shader in Unreal Engine, there are some important points
 * The mesh that receives the liquid shader needs to be closed.
 * Ensure that your mesh's normal direction is correct.
 
-Before installing the plugin, make sure to have Visual Studio Code installed on your computer. More info [here](https://docs.unrealengine.com/5.2/en-US/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine/)
-
 In Unreal:
 
 * Download the Liquid Shader plugin from [here](https://github.com/UniversalToolCompiler/UTC_LiquidShader/releases/tag/v1.0.0-UE5.2)
 * Create a `Plugins` folder in your project root directory and copy/paste the plugin folder into it.
-* After launching your project, a popup message will appear, indicating that you need to rebuild. Press `Yes` and wait for the compilation to occur in the background.
 * In Unreal Engine, go to `Edit -> Plugins` in the top left panel of the main editor window and enable the UTC_LiquidShader plugin.
 * Go to `Edit -> Project Settings` in the top left panel of the main editor window, search for `Substrate materials (Experimental)`, and enable it.
 * Reload the editor.
