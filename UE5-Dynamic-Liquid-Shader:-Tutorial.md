@@ -120,6 +120,7 @@ All parameters set under the "Value Set by Component" category cannot be modifie
 **Limitations:**
 
 * Needs GPU support (Not tested on APU).
+* Display bug between Substrate and 1000 series GPUs.
 * Max Render Targets size: 2048 x 2048px.
 * Max object material slots: 16.
 
