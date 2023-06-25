@@ -66,7 +66,7 @@ Connect the `Request Static Mesh Component Event` execution pin to the `Set LS S
 
 ## Global
 
-* **Liquid Material Instance:** Set your main Liquid Shader Instance here. The default instance has already been set up and can be found in `../Plugins/UTC_LiquidShader/Content/Library/MI/MI_Liquid`.
+* **Liquid Material Instance:** Set your main Liquid Shader Instance here. The default instance has already been set up and can be found in `../Plugins/UTC_LiquidShader/Content/Library/MI/MI_Liquid`. (Must be the same instance set to the mesh)
 * **Include Materials:** Sometimes you may need to include materials to close the mesh, for example with the bottle, where the cork closes the mesh but it's not a liquid shader's instance. Add the cork material to this list. 
 
 ## Waves
